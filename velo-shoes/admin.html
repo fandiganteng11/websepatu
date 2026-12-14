@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Velo Shoes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Sidebar Navigasi Velo Shoes">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-mark">VS</div>
+          <div class="brand-text">
+            <strong>VELO SHOES</strong>
+            <span>Admin Control Center</span>
+          </div>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Tutup sidebar">&times;</button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Menu Utama</div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="index.html" class="sidebar-link">
+              <span class="sidebar-link-main">Beranda</span>
+            </a>
+          </li>
+          <li>
+            <a href="catalog.html" class="sidebar-link">
+              <span class="sidebar-link-main">Katalog Sepatu</span>
+            </a>
+          </li>
+          <li>
+            <a href="cart.html" class="sidebar-link">
+              <span class="sidebar-link-main">Keranjang &amp; Checkout</span>
+              <span class="sidebar-badge" data-cart-count>0</span>
+            </a>
+          </li>
+          <li>
+            <a href="admin.html" class="sidebar-link active">
+              <span class="sidebar-link-main">Dashboard Admin</span>
+            </a>
+          </li>
+          <li>
+            <a href="login.html" class="sidebar-link">
+              <span class="sidebar-link-main">Akun &amp; Login</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Pintasan Admin</div>
+        <ul class="sidebar-nav">
+          <li><a href="#section-overview" class="sidebar-link"><span class="sidebar-link-main">Ringkasan Toko</span></a></li>
+          <li><a href="#section-products" class="sidebar-link"><span class="sidebar-link-main">Produk &amp; Stok</span></a></li>
+          <li><a href="#section-orders" class="sidebar-link"><span class="sidebar-link-main">Pesanan Masuk</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-box">
+          <div class="sidebar-user-meta">
+            <div class="user-avatar" id="sidebarUserAvatar">T</div>
+            <div class="sidebar-user-info">
+              <strong id="sidebarUserName">Pengunjung Tamu</strong>
+              <span id="sidebarUserRole">Silakan login</span>
+            </div>
+          </div>
+          <button type="button" id="sidebarAuthAction" class="btn btn-sm btn-primary btn-block">Login Sekarang</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Buka atau tutup sidebar">&#9776;</button>
+          <nav class="topbar-nav-links" aria-label="Navigasi Atas">
+            <a href="index.html">Beranda</a>
+            <a href="catalog.html">Katalog</a>
+            <a href="cart.html">Keranjang</a>
+            <a href="admin.html" class="active">Admin</a>
+            <a href="login.html" id="navLoginLink">Login</a>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <a href="cart.html" class="nav-cart-btn">
+            <span>Keranjang</span>
+            <span class="cart-pill" data-cart-count>0</span>
+          </a>
+          <a href="login.html" class="auth-status-pill" id="navAuthStatus">
+            <span class="role-dot"></span>
+            <span>Tamu</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Proteksi Akses Non-Admin -->
+        <section id="adminAccessGuard" class="panel-card hidden" style="max-width:640px;margin:30px auto;text-align:center;">
+          <span class="badge badge-danger">Akses Terbatas</span>
+          <h1 style="margin:12px 0 8px;font-size:1.45rem;">Halaman Khusus Admin Velo Shoes</h1>
+          <p style="color:var(--text-secondary);margin:0 0 18px;">
+            Anda belum login sebagai <strong>Admin</strong>. Silakan masuk menggunakan akun Admin demo
+            (<code>admin@veloshoes.id</code> / <code>admin123</code>) untuk mengelola katalog sepatu, stok per ukuran, dan status pesanan.
+          </p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <a href="login.html" class="btn btn-primary">Login sebagai Admin</a>
+            <a href="catalog.html" class="btn btn-outline">Kembali ke Katalog</a>
+          </div>
+        </section>
+
+        <!-- Konten Dashboard Admin -->
+        <div id="adminDashboardContent" class="hidden">
+          <div class="section-header" id="section-overview">
+            <div>
+              <h1 class="page-title">Dashboard Manajemen Velo Shoes</h1>
+              <p class="section-subtitle">Kelola model sepatu, stok ukuran 38–44, serta konfirmasi dan perbarui status pesanan pelanggan.</p>
+            </div>
+            <button type="button" id="resetDemoDataBtn" class="btn btn-danger-outline btn-sm">Reset Data Demo</button>
+          </div>
+
+          <!-- KPI Cards -->
+          <section class="admin-kpi-grid" aria-label="Ringkasan Statistik Toko">
+            <article class="kpi-card">
+              <span>Total Model Sepatu</span>
+              <strong id="kpiTotalModels">0</strong>
+            </article>
+            <article class="kpi-card">
+              <span>Total Stok Tersedia</span>
+              <strong id="kpiTotalStock">0 psg</strong>
+            </article>
+            <article class="kpi-card">
+              <span>Pesanan Masuk</span>
+              <strong id="kpiTotalOrders">0</strong>
+            </article>
+            <article class="kpi-card">
+              <span>Akumulasi Penjualan</span>
+              <strong id="kpiRevenue">Rp 0</strong>
+            </article>
+          </section>
+
+          <!-- Manajemen Produk & Stok -->
+          <section class="admin-grid" id="section-products" aria-label="Manajemen Produk dan Stok">
+            <!-- Form Tambah / Edit Produk -->
+            <div class="panel-card">
+              <h2 class="panel-title">
+                <span id="productFormTitle">Tambah Sepatu Baru</span>
+                <button type="button" id="cancelEditBtn" class="btn btn-outline btn-sm hidden">Batal Edit</button>
+              </h2>
+
+              <form id="productForm" class="form-stack" novalidate>
+                <input type="hidden" id="editProductId">
+
+                <div class="form-field">
+                  <label for="prodModel">Kode Model *</label>
+                  <input type="text" id="prodModel" class="form-control" placeholder="Contoh: VL-RUN-09">
+                  <span class="field-error" id="prodModelError"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="prodName">Nama Sepatu *</label>
+                  <input type="text" id="prodName" class="form-control" placeholder="Contoh: Velo Velocity Pro">
+                  <span class="field-error" id="prodNameError"></span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div class="form-field">
+                    <label for="prodCategory">Kategori *</label>
+                    <select id="prodCategory" class="form-control">
+                      <option value="">-- Pilih --</option>
+                      <option value="Running">Running</option>
+                      <option value="Lifestyle">Lifestyle</option>
+                      <option value="Casual">Casual</option>
+                      <option value="Basketball">Basketball</option>
+                      <option value="Trail & Outdoor">Trail &amp; Outdoor</option>
+                    </select>
+                    <span class="field-error" id="prodCategoryError"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="prodPrice">Harga (Rp) *</label>
+                    <input type="number" id="prodPrice" class="form-control" min="50000" step="1000" placeholder="1250000">
+                    <span class="field-error" id="prodPriceError"></span>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div class="form-field">
+                    <label for="prodBadge">Label Badge (Opsional)</label>
+                    <input type="text" id="prodBadge" class="form-control" placeholder="New Arrival / Limited">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="prodImage">Ilustrasi Model Sepatu</label>
+                    <select id="prodImage" class="form-control"></select>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;">
+                    <input type="checkbox" id="prodFeatured"> Tampilkan di Sepatu Unggulan (Beranda)
+                  </label>
+                </div>
+
+                <div class="form-field">
+                  <label for="prodDescription">Deskripsi Produk *</label>
+                  <textarea id="prodDescription" rows="2" class="form-control" placeholder="Jelaskan material, teknologi sol, dan kegunaan sepatu..."></textarea>
+                  <span class="field-error" id="prodDescriptionError"></span>
+                </div>
+
+                <div class="form-field">
+                  <label>Stok Per Ukuran (38–44) *</label>
+                  <div id="sizeStockInputs" class="stock-size-grid"></div>
+                  <span class="field-error" id="prodStockError"></span>
+                </div>
+
+                <button type="submit" id="saveProductBtn" class="btn btn-primary btn-block">Simpan Produk</button>
+              </form>
+            </div>
+
+            <!-- Tabel Daftar Produk & Stok -->
+            <div class="panel-card">
+              <h2 class="panel-title">Daftar Produk &amp; Inventaris Stok</h2>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Sepatu</th>
+                      <th>Kategori</th>
+                      <th>Harga</th>
+                      <th>Stok Total &amp; Ukuran</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminProductsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Manajemen Status Pesanan -->
+          <section class="panel-card" id="section-orders" aria-label="Manajemen Pesanan Masuk">
+            <div class="section-header" style="margin-bottom:14px;">
+              <div>
+                <h2 style="font-size:1.18rem;margin:0;">Daftar Pesanan Masuk</h2>
+                <p class="section-subtitle">Ubah status pesanan pelanggan secara langsung.</p>
+              </div>
+              <div style="min-width:210px;">
+                <select id="adminOrderStatusFilter" class="form-control" aria-label="Filter Status Pesanan">
+                  <option value="all">Semua Status</option>
+                  <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+                  <option value="Diproses">Diproses</option>
+                  <option value="Dikirim">Dikirim</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID Pesanan</th>
+                    <th>Pelanggan &amp; Alamat</th>
+                    <th>Item Sepatu</th>
+                    <th>Total &amp; Metode</th>
+                    <th>Status Pesanan</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOrdersTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Velo Shoes — Admin Dashboard.</span>
+        <span>Perubahan produk, stok, dan pesanan tersimpan di <code>localStorage</code>.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/catalog-jquery.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

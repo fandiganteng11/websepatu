@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F5F4"/>
+      <stop offset="100%" stop-color="#E7E5E4"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="20" fill="url(#bg8)"/>
+  <ellipse cx="200" cy="226" rx="135" ry="14" fill="#1C1917" fill-opacity="0.1"/>
+  <!-- Minimalist Gum Sole -->
+  <path d="M58 184 L338 184 C344 186, 342 204, 330 206 L66 206 C56 204, 54 186, 58 184 Z" fill="#B48A5A"/>
+  <!-- Monochrome Upper -->
+  <path d="M66 184 C66 146, 82 118, 110 104 C126 118, 150 120, 170 106 C208 130, 260 150, 326 164 C338 168, 338 184, 328 184 Z" fill="#1C1917"/>
+  <!-- Clean Stitch Detail -->
+  <path d="M126 124 L132 184 M156 122 L288 166" stroke="#57534E" stroke-width="2" stroke-dasharray="5 4"/>
+  <!-- Laces -->
+  <path d="M178 116 L194 110 M196 126 L212 120 M214 136 L230 130" stroke="#D6D3D1" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

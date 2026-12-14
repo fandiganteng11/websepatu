@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="20" fill="url(#bg2)"/>
+  <ellipse cx="200" cy="226" rx="135" ry="14" fill="#0F172A" fill-opacity="0.1"/>
+  <!-- Vulcanized Sole -->
+  <path d="M58 184 L340 184 C346 184, 348 202, 336 206 L64 206 C54 202, 53 186, 58 184 Z" fill="#FAF8F5" stroke="#CBD5E1" stroke-width="2"/>
+  <path d="M60 194 L342 194" stroke="#0F172A" stroke-width="2"/>
+  <!-- Upper -->
+  <path d="M66 184 C64 146, 82 116, 114 102 C128 118, 152 120, 172 104 C208 126, 254 146, 326 164 C338 168, 340 184, 330 184 Z" fill="#334155"/>
+  <!-- Suede Overlay -->
+  <path d="M66 184 C65 156, 78 134, 102 124 L132 184 Z" fill="#C28E5C"/>
+  <path d="M270 152 C296 158, 320 163, 332 169 C338 174, 338 184, 328 184 L262 184 Z" fill="#C28E5C"/>
+  <!-- Side Logo V -->
+  <path d="M158 134 L182 170 L216 138" stroke="#FAF8F5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Laces -->
+  <path d="M178 114 L194 108 M194 124 L210 118 M212 134 L226 128" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>

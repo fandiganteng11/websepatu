@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang &amp; Checkout — Velo Shoes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Sidebar Navigasi Velo Shoes">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-mark">VS</div>
+          <div class="brand-text">
+            <strong>VELO SHOES</strong>
+            <span>Digital Footwear Store</span>
+          </div>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Tutup sidebar">&times;</button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Menu Utama</div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="index.html" class="sidebar-link">
+              <span class="sidebar-link-main">Beranda</span>
+            </a>
+          </li>
+          <li>
+            <a href="catalog.html" class="sidebar-link">
+              <span class="sidebar-link-main">Katalog Sepatu</span>
+            </a>
+          </li>
+          <li>
+            <a href="cart.html" class="sidebar-link active">
+              <span class="sidebar-link-main">Keranjang &amp; Checkout</span>
+              <span class="sidebar-badge" data-cart-count>0</span>
+            </a>
+          </li>
+          <li>
+            <a href="#customerOrdersSection" class="sidebar-link">
+              <span class="sidebar-link-main">Riwayat Pesanan</span>
+            </a>
+          </li>
+          <li>
+            <a href="admin.html" class="sidebar-link">
+              <span class="sidebar-link-main">Dashboard Admin</span>
+            </a>
+          </li>
+          <li>
+            <a href="login.html" class="sidebar-link">
+              <span class="sidebar-link-main">Akun &amp; Login</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Kategori Cepat</div>
+        <div class="sidebar-categories" id="sidebarCategoryLinks"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-box">
+          <div class="sidebar-user-meta">
+            <div class="user-avatar" id="sidebarUserAvatar">T</div>
+            <div class="sidebar-user-info">
+              <strong id="sidebarUserName">Pengunjung Tamu</strong>
+              <span id="sidebarUserRole">Silakan login</span>
+            </div>
+          </div>
+          <button type="button" id="sidebarAuthAction" class="btn btn-sm btn-primary btn-block">Login Sekarang</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Buka atau tutup sidebar">&#9776;</button>
+          <nav class="topbar-nav-links" aria-label="Navigasi Atas">
+            <a href="index.html">Beranda</a>
+            <a href="catalog.html">Katalog</a>
+            <a href="cart.html" class="active">Keranjang</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" id="navLoginLink">Login</a>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <a href="cart.html" class="nav-cart-btn">
+            <span>Keranjang</span>
+            <span class="cart-pill" data-cart-count>0</span>
+          </a>
+          <a href="login.html" class="auth-status-pill" id="navAuthStatus">
+            <span class="role-dot"></span>
+            <span>Tamu</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Keranjang Belanja &amp; Checkout</h1>
+            <p class="section-subtitle">Atur jumlah sepatu, periksa ringkasan biaya, dan selesaikan pemesanan. Stok otomatis berkurang saat checkout.</p>
+          </div>
+          <a href="catalog.html" class="btn btn-outline btn-sm">+ Tambah Sepatu Lain</a>
+        </div>
+
+        <div class="cart-layout">
+          <!-- Daftar Item Keranjang -->
+          <section class="panel-card" aria-label="Daftar Item di Keranjang">
+            <div class="panel-title">
+              <span>Item Belanja</span>
+              <button type="button" id="clearCartBtn" class="btn btn-sm btn-danger-outline">Kosongkan</button>
+            </div>
+            <div id="cartItemsContainer" class="cart-item-list"></div>
+          </section>
+
+          <!-- Ringkasan & Form Checkout -->
+          <section class="panel-card" aria-label="Ringkasan Biaya dan Checkout">
+            <h2 class="panel-title">Ringkasan &amp; Pengiriman</h2>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Total Barang</span>
+                <strong id="summaryItemCount">0 pasang</strong>
+              </div>
+              <div class="summary-row">
+                <span>Subtotal Produk</span>
+                <span id="summarySubtotal">Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Ongkos Kirim (Gratis &ge; Rp 1,5 jt)</span>
+                <span id="summaryShipping">Rp 0</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total Pembayaran</span>
+                <span id="summaryGrandTotal">Rp 0</span>
+              </div>
+            </div>
+
+            <div id="checkoutAlert" class="alert-box hidden" role="status"></div>
+
+            <form id="checkoutForm" class="form-stack" novalidate>
+              <div class="form-field">
+                <label for="checkoutName">Nama Lengkap Penerima *</label>
+                <input type="text" id="checkoutName" class="form-control" placeholder="Nama lengkap penerima">
+                <span class="field-error" id="checkoutNameError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="checkoutEmail">Email Konfirmasi *</label>
+                <input type="email" id="checkoutEmail" class="form-control" placeholder="nama@email.com">
+                <span class="field-error" id="checkoutEmailError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="checkoutPhone">Nomor Telepon / WhatsApp *</label>
+                <input type="tel" id="checkoutPhone" class="form-control" placeholder="0812xxxxxxxx">
+                <span class="field-error" id="checkoutPhoneError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="checkoutAddress">Alamat Pengiriman Lengkap *</label>
+                <textarea id="checkoutAddress" rows="3" class="form-control" placeholder="Jalan, nomor rumah, kecamatan, kota, kode pos"></textarea>
+                <span class="field-error" id="checkoutAddressError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="checkoutPayment">Metode Pembayaran *</label>
+                <select id="checkoutPayment" class="form-control">
+                  <option value="">-- Pilih Metode Pembayaran --</option>
+                  <option value="Transfer Bank (BCA)">Transfer Bank (BCA)</option>
+                  <option value="Transfer Bank (Mandiri)">Transfer Bank (Mandiri)</option>
+                  <option value="QRIS / E-Wallet">QRIS / E-Wallet</option>
+                  <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+                </select>
+                <span class="field-error" id="checkoutPaymentError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="checkoutNotes">Catatan Tambahan (Opsional)</label>
+                <input type="text" id="checkoutNotes" class="form-control" placeholder="Misal: Tolong pakai double box">
+              </div>
+
+              <button type="submit" id="checkoutSubmitBtn" class="btn btn-primary btn-block">Buat Pesanan Sekarang</button>
+            </form>
+          </section>
+        </div>
+
+        <!-- Riwayat Pesanan Pelanggan -->
+        <section id="customerOrdersSection" class="panel-card" style="margin-top:28px;" aria-labelledby="orderHistoryHeading">
+          <div class="section-header" style="margin-bottom:14px;">
+            <div>
+              <h2 id="orderHistoryHeading" style="font-size:1.2rem;">Riwayat &amp; Status Pesanan</h2>
+              <p id="orderHistorySubtitle" class="section-subtitle">Pantau status pesanan Anda dari konfirmasi hingga selesai.</p>
+            </div>
+            <a href="login.html" class="btn btn-outline btn-sm">Ganti Akun</a>
+          </div>
+          <div id="customerOrdersList" class="orders-list"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Velo Shoes — Digital Store &amp; Order Management.</span>
+        <span>Data keranjang &amp; pesanan tersimpan di <code>localStorage</code>.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/catalog-jquery.js"></script>
+</body>
+</html>

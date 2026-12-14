@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velo Shoes — Beranda &amp; Koleksi Sepatu Unggulan</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Konsisten -->
+    <aside class="sidebar" aria-label="Sidebar Navigasi Velo Shoes">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-mark">VS</div>
+          <div class="brand-text">
+            <strong>VELO SHOES</strong>
+            <span>Digital Footwear Store</span>
+          </div>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Tutup sidebar">&times;</button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Menu Utama</div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="index.html" class="sidebar-link active">
+              <span class="sidebar-link-main">Beranda</span>
+            </a>
+          </li>
+          <li>
+            <a href="catalog.html" class="sidebar-link">
+              <span class="sidebar-link-main">Katalog Sepatu</span>
+            </a>
+          </li>
+          <li>
+            <a href="cart.html" class="sidebar-link">
+              <span class="sidebar-link-main">Keranjang &amp; Checkout</span>
+              <span class="sidebar-badge" data-cart-count>0</span>
+            </a>
+          </li>
+          <li>
+            <a href="cart.html#customerOrdersSection" class="sidebar-link">
+              <span class="sidebar-link-main">Riwayat Pesanan</span>
+            </a>
+          </li>
+          <li>
+            <a href="admin.html" class="sidebar-link">
+              <span class="sidebar-link-main">Dashboard Admin</span>
+            </a>
+          </li>
+          <li>
+            <a href="login.html" class="sidebar-link">
+              <span class="sidebar-link-main">Akun &amp; Login</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Kategori Cepat</div>
+        <div class="sidebar-categories" id="sidebarCategoryLinks"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-box">
+          <div class="sidebar-user-meta">
+            <div class="user-avatar" id="sidebarUserAvatar">T</div>
+            <div class="sidebar-user-info">
+              <strong id="sidebarUserName">Pengunjung Tamu</strong>
+              <span id="sidebarUserRole">Silakan login</span>
+            </div>
+          </div>
+          <button type="button" id="sidebarAuthAction" class="btn btn-sm btn-primary btn-block">Login Sekarang</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Area Konten Utama -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Buka atau tutup sidebar">&#9776;</button>
+          <nav class="topbar-nav-links" aria-label="Navigasi Atas">
+            <a href="index.html" class="active">Beranda</a>
+            <a href="catalog.html">Katalog</a>
+            <a href="cart.html">Keranjang</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" id="navLoginLink">Login</a>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <a href="cart.html" class="nav-cart-btn">
+            <span>Keranjang</span>
+            <span class="cart-pill" data-cart-count>0</span>
+          </a>
+          <a href="login.html" class="auth-status-pill" id="navAuthStatus">
+            <span class="role-dot"></span>
+            <span>Tamu</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Hero Section -->
+        <section class="hero-banner">
+          <div>
+            <span class="hero-kicker">Koleksi Resmi Velo Shoes 2026</span>
+            <h1>Langkah Lebih Cepat dengan Sepatu Pilihan Velo Shoes</h1>
+            <p>
+              Temukan sneaker lari, kasual, basket, dan outdoor dengan pilihan ukuran 38–44,
+              stok real-time, serta manajemen pesanan langsung dari browser Anda.
+            </p>
+            <div class="hero-actions">
+              <a href="catalog.html" class="btn btn-primary">Lihat Katalog Lengkap</a>
+              <a href="login.html" class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25);">Masuk Akun Demo</a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong id="heroStatModels">8 Model</strong>
+                <span>Koleksi Aktif</span>
+              </div>
+              <div class="hero-stat">
+                <strong id="heroStatStock">0 Pasang</strong>
+                <span>Total Stok Siap Kirim</span>
+              </div>
+              <div class="hero-stat">
+                <strong id="heroStatCategories">4 Kategori</strong>
+                <span>Gaya &amp; Performa</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img src="assets/images/shoe-runner.svg" alt="Velo AeroPace Nitro">
+            <div style="margin-top:10px;font-size:0.86rem;color:#e5e7eb;">
+              <strong>Velo AeroPace Nitro</strong> &bull; Unggulan Mingguan
+            </div>
+          </div>
+        </section>
+
+        <!-- Keunggulan Toko -->
+        <section class="feature-strip" aria-label="Keunggulan Velo Shoes">
+          <article class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>Validasi Stok Ukuran</h3>
+            <p>Setiap ukuran 38–44 memiliki stok tersendiri dan dicek otomatis saat tambah keranjang.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Filter Instan jQuery</h3>
+            <p>Cari model, kategori, ukuran tersedia, dan urutkan harga secara dinamis.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Gratis Ongkir &ge; 1,5 Jt</h3>
+            <p>Checkout mudah dengan pengurangan stok otomatis dan pelacakan status pesanan.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">04</div>
+            <h3>Dashboard Admin</h3>
+            <p>Kelola katalog sepatu, perbarui stok per ukuran, dan ubah status pesanan masuk.</p>
+          </article>
+        </section>
+
+        <!-- Katalog Sepatu Unggulan -->
+        <section aria-labelledby="featuredHeading">
+          <div class="section-header">
+            <div>
+              <h2 id="featuredHeading">Sepatu Unggulan Velo Shoes</h2>
+              <p class="section-subtitle">Pilih ukuran sepatu (38–44) langsung pada kartu produk untuk menambah ke keranjang.</p>
+            </div>
+            <a href="catalog.html" class="btn btn-dark btn-sm">Lihat Semua Sepatu &rarr;</a>
+          </div>
+
+          <div class="product-grid" id="featuredProductsGrid"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Velo Shoes — Digital Store &amp; Order Management.</span>
+        <span>Persistensi lokal aktif via <code>localStorage</code>.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/catalog-jquery.js"></script>
+</body>
+</html>

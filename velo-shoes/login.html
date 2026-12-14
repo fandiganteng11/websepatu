@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Akun Multi-Role — Velo Shoes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Sidebar Navigasi Velo Shoes">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-mark">VS</div>
+          <div class="brand-text">
+            <strong>VELO SHOES</strong>
+            <span>Digital Footwear Store</span>
+          </div>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Tutup sidebar">&times;</button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Menu Utama</div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="index.html" class="sidebar-link">
+              <span class="sidebar-link-main">Beranda</span>
+            </a>
+          </li>
+          <li>
+            <a href="catalog.html" class="sidebar-link">
+              <span class="sidebar-link-main">Katalog Sepatu</span>
+            </a>
+          </li>
+          <li>
+            <a href="cart.html" class="sidebar-link">
+              <span class="sidebar-link-main">Keranjang &amp; Checkout</span>
+              <span class="sidebar-badge" data-cart-count>0</span>
+            </a>
+          </li>
+          <li>
+            <a href="cart.html#customerOrdersSection" class="sidebar-link">
+              <span class="sidebar-link-main">Riwayat Pesanan</span>
+            </a>
+          </li>
+          <li>
+            <a href="admin.html" class="sidebar-link">
+              <span class="sidebar-link-main">Dashboard Admin</span>
+            </a>
+          </li>
+          <li>
+            <a href="login.html" class="sidebar-link active">
+              <span class="sidebar-link-main">Akun &amp; Login</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Kategori Cepat</div>
+        <div class="sidebar-categories" id="sidebarCategoryLinks"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-box">
+          <div class="sidebar-user-meta">
+            <div class="user-avatar" id="sidebarUserAvatar">T</div>
+            <div class="sidebar-user-info">
+              <strong id="sidebarUserName">Pengunjung Tamu</strong>
+              <span id="sidebarUserRole">Silakan login</span>
+            </div>
+          </div>
+          <button type="button" id="sidebarAuthAction" class="btn btn-sm btn-primary btn-block">Login Sekarang</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Buka atau tutup sidebar">&#9776;</button>
+          <nav class="topbar-nav-links" aria-label="Navigasi Atas">
+            <a href="index.html">Beranda</a>
+            <a href="catalog.html">Katalog</a>
+            <a href="cart.html">Keranjang</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" id="navLoginLink" class="active">Login</a>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <a href="cart.html" class="nav-cart-btn">
+            <span>Keranjang</span>
+            <span class="cart-pill" data-cart-count>0</span>
+          </a>
+          <a href="login.html" class="auth-status-pill" id="navAuthStatus">
+            <span class="role-dot"></span>
+            <span>Tamu</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Autentikasi Multi-Role Velo Shoes</h1>
+            <p class="section-subtitle">Masuk sebagai Pelanggan untuk riwayat pesanan otomatis, atau sebagai Admin untuk mengelola produk, stok, dan pesanan.</p>
+          </div>
+        </div>
+
+        <!-- Panel Sesi Aktif (jika sudah login) -->
+        <section id="activeSessionPanel" class="panel-card hidden" style="margin-bottom:24px;border-left:4px solid var(--accent);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+            <div>
+              <span class="badge badge-success">Sesi Login Aktif</span>
+              <h2 style="margin:8px 0 4px;font-size:1.2rem;">
+                Halo, <span id="activeUserName">-</span>
+                (<span id="activeUserRole">-</span>)
+              </h2>
+              <div style="font-size:0.88rem;color:var(--text-secondary);" id="activeUserEmail">-</div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="admin.html" id="goAdminDashboardBtn" class="btn btn-dark btn-sm hidden">Buka Dashboard Admin</a>
+              <a href="cart.html#customerOrdersSection" class="btn btn-outline btn-sm">Riwayat Pesanan</a>
+              <button type="button" id="pageLogoutBtn" class="btn btn-danger-outline btn-sm">Logout</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="auth-grid">
+          <!-- Form Login -->
+          <section class="panel-card" id="loginFormCard" aria-label="Form Login">
+            <h2 class="panel-title">Masuk ke Akun Anda</h2>
+            <div id="loginAlert" class="alert-box hidden" role="alert"></div>
+
+            <form id="loginForm" class="form-stack" novalidate>
+              <div class="form-field">
+                <label for="loginIdentifier">Username atau Email *</label>
+                <input type="text" id="loginIdentifier" class="form-control" placeholder="Contoh: pelanggan@veloshoes.id atau admin">
+                <span class="field-error" id="loginIdentifierError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="loginPassword">Kata Sandi *</label>
+                <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan kata sandi">
+                <span class="field-error" id="loginPasswordError"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Login Sekarang</button>
+            </form>
+          </section>
+
+          <!-- Kredensial Demo Uji Coba -->
+          <aside class="panel-card" aria-label="Kredensial Akun Demo">
+            <h2 class="panel-title">Akun Demo untuk Pengujian</h2>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:0;">
+              Klik tombol <strong>Isi Otomatis</strong> di bawah ini lalu tekan <strong>Login Sekarang</strong> untuk menguji peran Pelanggan maupun Admin.
+            </p>
+
+            <div class="demo-account-card">
+              <h4>
+                <span>Akun Pelanggan</span>
+                <span class="badge badge-info">Role: Pelanggan</span>
+              </h4>
+              <div class="demo-creds">
+                Email / Username: <strong>pelanggan@veloshoes.id</strong> / <strong>pelanggan</strong><br>
+                Password: <strong>velo123</strong>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-fill-demo="customer">Isi Otomatis Pelanggan</button>
+            </div>
+
+            <div class="demo-account-card" style="margin-bottom:0;">
+              <h4>
+                <span>Akun Admin Toko</span>
+                <span class="badge badge-accent">Role: Admin</span>
+              </h4>
+              <div class="demo-creds">
+                Email / Username: <strong>admin@veloshoes.id</strong> / <strong>admin</strong><br>
+                Password: <strong>admin123</strong>
+              </div>
+              <button type="button" class="btn btn-dark btn-sm" data-fill-demo="admin">Isi Otomatis Admin</button>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Velo Shoes — Digital Store &amp; Order Management.</span>
+        <span>Autentikasi sesi disimpan di <code>localStorage</code>.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/catalog-jquery.js"></script>
+</body>
+</html>

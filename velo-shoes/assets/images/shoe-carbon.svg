@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg7" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFEFF"/>
+      <stop offset="100%" stop-color="#CFFAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="20" fill="url(#bg7)"/>
+  <ellipse cx="200" cy="228" rx="135" ry="14" fill="#083344" fill-opacity="0.1"/>
+  <!-- Thick Carbon Stack Sole -->
+  <path d="M52 186 C115 210, 240 218, 348 192 C352 182, 344 170, 326 170 C235 178, 125 170, 62 160 C50 166, 48 178, 52 186 Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+  <!-- Carbon Plate Line -->
+  <path d="M58 184 C140 202, 250 204, 342 184" stroke="#06B6D4" stroke-width="5" stroke-linecap="round"/>
+  <!-- Aero Upper -->
+  <path d="M64 162 C72 128, 94 102, 120 92 C136 108, 156 108, 178 96 C214 118, 266 146, 326 162 C336 165, 336 172, 324 174 C224 180, 124 174, 64 162 Z" fill="#0F172A"/>
+  <!-- Speed Lines -->
+  <path d="M126 130 L248 156 M114 146 L220 166" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
+  <path d="M180 106 L196 100 M198 116 L214 110 M216 126 L232 120" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

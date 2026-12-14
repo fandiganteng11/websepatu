@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5F2"/>
+      <stop offset="100%" stop-color="#F2EAE4"/>
+    </linearGradient>
+    <linearGradient id="sole1" x1="60" y1="190" x2="340" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E5E7EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="20" fill="url(#bg1)"/>
+  <ellipse cx="200" cy="228" rx="135" ry="14" fill="#141416" fill-opacity="0.1"/>
+  <!-- Midsole -->
+  <path d="M56 196 C90 210, 230 218, 344 198 C350 192, 347 180, 332 178 C240 184, 130 180, 66 174 C55 178, 51 189, 56 196 Z" fill="url(#sole1)" stroke="#D1D5DB" stroke-width="2"/>
+  <path d="M62 200 C115 214, 240 220, 340 202" stroke="#E84C3D" stroke-width="4" stroke-linecap="round"/>
+  <!-- Upper -->
+  <path d="M68 175 C72 138, 92 108, 118 96 C132 112, 152 115, 174 102 C205 118, 255 148, 326 168 C338 172, 342 182, 330 184 C230 190, 130 185, 68 175 Z" fill="#1F2937"/>
+  <!-- Accent Stripe -->
+  <path d="M128 148 C175 148, 222 155, 275 174 L250 180 C205 166, 165 160, 120 160 Z" fill="#E84C3D"/>
+  <!-- Collar & Tongue -->
+  <path d="M114 96 C125 84, 146 86, 158 100" stroke="#E84C3D" stroke-width="6" stroke-linecap="round"/>
+  <!-- Laces -->
+  <path d="M180 112 L195 104 M196 122 L212 114 M214 132 L228 125" stroke="#F9FAFB" stroke-width="4" stroke-linecap="round"/>
+  <!-- Heel detail -->
+  <path d="M72 174 C76 150, 88 128, 102 114" stroke="#E84C3D" stroke-width="4" stroke-linecap="round"/>
+</svg>

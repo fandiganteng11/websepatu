@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEFCE8"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="20" fill="url(#bg4)"/>
+  <ellipse cx="200" cy="228" rx="135" ry="14" fill="#451A03" fill-opacity="0.12"/>
+  <!-- Rugged Lugged Outsole -->
+  <path d="M56 184 L342 184 L344 202 L326 210 L306 202 L286 210 L266 202 L246 210 L226 202 L206 210 L186 202 L166 210 L146 202 L126 210 L106 202 L86 210 L66 202 Z" fill="#1C1917"/>
+  <!-- Midsole -->
+  <path d="M58 176 C120 184, 240 184, 340 176 L342 188 L56 188 Z" fill="#D97706"/>
+  <!-- Trail Upper -->
+  <path d="M64 176 C66 134, 86 104, 114 92 C132 110, 152 112, 174 96 C210 116, 258 144, 326 160 C338 164, 342 176, 330 178 Z" fill="#292524"/>
+  <!-- Mudguard -->
+  <path d="M64 176 C70 156, 94 148, 128 152 C190 160, 260 160, 332 162 L336 178 L64 178 Z" fill="#44403C"/>
+  <!-- Accent Orange Cord -->
+  <path d="M126 142 L182 130 L246 154" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M180 106 L196 100 M196 116 L212 110 M214 126 L230 120" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="20" fill="url(#bg5)"/>
+  <ellipse cx="200" cy="226" rx="132" ry="14" fill="#1E1B4B" fill-opacity="0.1"/>
+  <!-- Cloud Foam Sole -->
+  <path d="M58 182 C130 192, 260 192, 342 178 C348 184, 344 206, 330 208 C230 218, 120 216, 62 204 C54 198, 54 186, 58 182 Z" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2"/>
+  <!-- Knit Slip-On Upper -->
+  <path d="M64 182 C68 142, 86 112, 114 98 C126 118, 152 124, 184 114 C224 134, 272 152, 326 164 C338 168, 340 180, 328 182 Z" fill="#4338CA"/>
+  <!-- Knit Rib Texture -->
+  <path d="M100 130 Q145 145 190 132 M94 148 Q155 162 225 148 M88 166 Q165 176 260 164" stroke="#818CF8" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Pull Tabs -->
+  <path d="M110 98 L104 82 L118 88" stroke="#312E81" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M180 112 L188 98" stroke="#312E81" stroke-width="5" stroke-linecap="round"/>
+</svg>

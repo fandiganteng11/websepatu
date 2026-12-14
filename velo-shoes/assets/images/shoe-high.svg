@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="100%" stop-color="#FCE7F3"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" rx="20" fill="url(#bg6)"/>
+  <ellipse cx="200" cy="230" rx="135" ry="14" fill="#831843" fill-opacity="0.1"/>
+  <!-- High-top Sole -->
+  <path d="M58 186 L340 186 C346 188, 344 208, 332 210 L66 210 C56 208, 54 188, 58 186 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <path d="M58 198 L340 198" stroke="#BE185D" stroke-width="4"/>
+  <!-- High Collar Upper -->
+  <path d="M68 186 C68 134, 76 92, 98 66 C118 76, 140 76, 156 68 C176 96, 214 134, 326 164 C338 168, 340 186, 328 186 Z" fill="#111827"/>
+  <!-- Crimson Panels -->
+  <path d="M98 66 C118 76, 140 76, 156 68 L164 106 L90 106 Z" fill="#BE185D"/>
+  <path d="M266 150 C294 156, 318 162, 332 168 C338 174, 338 186, 328 186 L256 186 Z" fill="#BE185D"/>
+  <!-- Bold Check/V Emblem -->
+  <path d="M138 132 L176 168 L230 124" stroke="#F9FAFB" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- High Laces -->
+  <path d="M160 88 L176 82 M170 102 L186 96 M182 116 L198 110 M196 130 L212 124" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>

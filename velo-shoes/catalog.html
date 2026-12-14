@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Sepatu — Velo Shoes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Sidebar Navigasi Velo Shoes">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-mark">VS</div>
+          <div class="brand-text">
+            <strong>VELO SHOES</strong>
+            <span>Digital Footwear Store</span>
+          </div>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Tutup sidebar">&times;</button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Menu Utama</div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="index.html" class="sidebar-link">
+              <span class="sidebar-link-main">Beranda</span>
+            </a>
+          </li>
+          <li>
+            <a href="catalog.html" class="sidebar-link active">
+              <span class="sidebar-link-main">Katalog Sepatu</span>
+            </a>
+          </li>
+          <li>
+            <a href="cart.html" class="sidebar-link">
+              <span class="sidebar-link-main">Keranjang &amp; Checkout</span>
+              <span class="sidebar-badge" data-cart-count>0</span>
+            </a>
+          </li>
+          <li>
+            <a href="cart.html#customerOrdersSection" class="sidebar-link">
+              <span class="sidebar-link-main">Riwayat Pesanan</span>
+            </a>
+          </li>
+          <li>
+            <a href="admin.html" class="sidebar-link">
+              <span class="sidebar-link-main">Dashboard Admin</span>
+            </a>
+          </li>
+          <li>
+            <a href="login.html" class="sidebar-link">
+              <span class="sidebar-link-main">Akun &amp; Login</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Kategori Cepat</div>
+        <div class="sidebar-categories" id="sidebarCategoryLinks"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-box">
+          <div class="sidebar-user-meta">
+            <div class="user-avatar" id="sidebarUserAvatar">T</div>
+            <div class="sidebar-user-info">
+              <strong id="sidebarUserName">Pengunjung Tamu</strong>
+              <span id="sidebarUserRole">Silakan login</span>
+            </div>
+          </div>
+          <button type="button" id="sidebarAuthAction" class="btn btn-sm btn-primary btn-block">Login Sekarang</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Buka atau tutup sidebar">&#9776;</button>
+          <nav class="topbar-nav-links" aria-label="Navigasi Atas">
+            <a href="index.html">Beranda</a>
+            <a href="catalog.html" class="active">Katalog</a>
+            <a href="cart.html">Keranjang</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" id="navLoginLink">Login</a>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <a href="cart.html" class="nav-cart-btn">
+            <span>Keranjang</span>
+            <span class="cart-pill" data-cart-count>0</span>
+          </a>
+          <a href="login.html" class="auth-status-pill" id="navAuthStatus">
+            <span class="role-dot"></span>
+            <span>Tamu</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Katalog Lengkap Velo Shoes</h1>
+            <p class="section-subtitle">Cari sepatu berdasarkan nama/model, filter kategori, ukuran tersedia, dan status stok menggunakan jQuery.</p>
+          </div>
+          <a href="cart.html" class="btn btn-outline btn-sm">Buka Keranjang (<span data-cart-count>0</span>)</a>
+        </div>
+
+        <!-- Toolbar Pencarian & Filter jQuery -->
+        <section class="filter-toolbar" aria-label="Filter Katalog Sepatu">
+          <div class="filter-group">
+            <label for="catalogSearchInput">Cari Nama / Model / Deskripsi</label>
+            <input type="search" id="catalogSearchInput" class="form-control" placeholder="Contoh: AeroPace, VL-RUN, Carbon...">
+          </div>
+
+          <div class="filter-group">
+            <label for="catalogCategorySelect">Kategori</label>
+            <select id="catalogCategorySelect" class="form-control"></select>
+          </div>
+
+          <div class="filter-group">
+            <label for="catalogSizeSelect">Ketersediaan Ukuran</label>
+            <select id="catalogSizeSelect" class="form-control"></select>
+          </div>
+
+          <div class="filter-group">
+            <label for="catalogStockSelect">Status Stok</label>
+            <select id="catalogStockSelect" class="form-control">
+              <option value="all">Semua Stok</option>
+              <option value="in-stock">Tersedia (&gt; 0)</option>
+              <option value="low-stock">Stok Terbatas (1–20)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="catalogSortSelect">Urutkan</label>
+            <select id="catalogSortSelect" class="form-control">
+              <option value="default">Default</option>
+              <option value="price-asc">Harga Terendah</option>
+              <option value="price-desc">Harga Tertinggi</option>
+              <option value="stock-desc">Stok Terbanyak</option>
+            </select>
+          </div>
+        </section>
+
+        <div class="catalog-meta-bar">
+          <span id="catalogResultCount">Memuat katalog...</span>
+          <button type="button" id="resetFilterBtn" class="btn btn-outline btn-sm">Reset Filter</button>
+        </div>
+
+        <!-- Grid Produk -->
+        <section id="catalogProductsGrid" class="product-grid" aria-label="Daftar Produk Sepatu"></section>
+
+        <div id="catalogEmptyState" class="empty-state hidden">
+          <h3 style="margin:0 0 8px;">Sepatu Tidak Ditemukan</h3>
+          <p style="margin:0 0 14px;">Tidak ada model sepatu yang sesuai dengan kombinasi filter Anda.</p>
+          <button type="button" id="emptyResetBtn" class="btn btn-primary btn-sm">Tampilkan Semua Sepatu</button>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>&copy; 2026 Velo Shoes — Digital Store &amp; Order Management.</span>
+        <span>Filter katalog interaktif ditenagai jQuery.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/catalog-jquery.js"></script>
+</body>
+</html>
